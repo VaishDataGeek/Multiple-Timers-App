@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Multiple Timers App</title>
+  <!-- Link external stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app" aria-live="polite">
+    <h1>Multiple Timers App</h1>
+
+    <section aria-labelledby="setlabel" class="input-card" id="input-section">
+      <div id="setlabel" class="label">Set Time :</div>
+      <div class="time-inputs">
+        <input id="hh" inputmode="numeric" pattern="\d*" placeholder="hh" aria-label="hours" maxlength="2" />
+        <span class="colon">:</span>
+        <input id="mm" inputmode="numeric" pattern="\d*" placeholder="mm" aria-label="minutes" maxlength="2" />
+        <span class="colon">:</span>
+        <input id="ss" inputmode="numeric" pattern="\d*" placeholder="ss" aria-label="seconds" maxlength="2" />
+      </div>
+      <button id="add" class="btn btn-accent" aria-label="Start new timer">Set</button>
+    </section>
+
+    <div class="section-title">Current Timers</div>
+
+    <section id="list" class="list" aria-live="polite">
+      <p id="empty" style="text-align:center;color:#c9ceda;opacity:.85">
+        You have no timers currently!
+      </p>
+    </section>
+  </main>
+
+  <!-- Template for new timers -->
+  <template id="timer-template">
+    <article class="timer" role="group" aria-label="Timer">
+      <div class="left">
+        <span class="k">Time Left :</span>
+        <span class="time">00 : 00 : 00</span>
+      </div>
+      <div class="actions">
+        <button class="btn btn-ghost del">Delete</button>
+      </div>
+    </article>
+  </template>
+
+  <!-- External script -->
+  <script src="script.js"></script>
+</body>
+</html>
